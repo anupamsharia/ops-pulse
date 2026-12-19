@@ -137,7 +137,10 @@ Open **`http://localhost:5173`** in your browser.
 
 ## Screenshots
 
-![OpsPulse Dashboard](./screenshots/dashboard.png)
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
 
 *(Tip: Add a screenshot of the split-screen login page as well, e.g. `./screenshots/login.png`, to showcase the role-based entry.)*
 
