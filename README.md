@@ -29,6 +29,7 @@ When cloud services or APIs experience outages, teams often lose track of active
 ---
 
 ## Application Architecture
+```text
 ops-pulse/
 ├── backend/
 │   ├── models/
@@ -53,6 +54,8 @@ ops-pulse/
 │   └── dashboard.png                # Application screenshot
 ├── .gitignore
 └── README.md
+```
+
 
 ### API Endpoints
 | Method | Endpoint | Description |
