@@ -1,28 +1,32 @@
 # OpsPulse — SLA & Incident Tracker
 
-A full-stack MERN application built for engineering, SRE, and DevOps teams to log, prioritize, monitor, and resolve cloud service incidents with real-time SLA tracking, MTTR metrics, service health visibility, and audit timelines.
+A full-stack MERN application built for engineering, SRE, and DevOps teams to log, prioritize, monitor, and resolve cloud service incidents with real-time SLA tracking, MTTR metrics, service health visibility, audit timelines, and role-based workflows.
 
 ---
 
 ## Problem Statement & Solution
 
-**Problem:** When cloud services or APIs experience outages, teams often track active incidents across scattered chat threads—leading to missed SLA deadlines, poor visibility into affected services, and lost post-mortem context.
+**Problem:** When cloud services or APIs experience outages, teams often track active incidents across scattered chat threads—leading to missed SLA deadlines, unclear ownership, poor visibility into affected services, and lost post-mortem context.
 
-**Solution:** **OpsPulse** centralizes incident management into a single, real-time dashboard. Teams can log incidents with severity levels, track their lifecycle (`Open` → `Investigating` → `Resolved`), monitor live SLA countdowns and breach alerts, visualize overall service health, document post-mortem fixes, and export reports.
+**Solution:** **OpsPulse** centralizes incident management into a single, real-time command console. Teams can sign in based on their role, log incidents via a clean modal, track lifecycles (`Open` → `Investigating` → `Resolved`), monitor live SLA countdowns and breach alerts, inspect service health at a glance, record post-mortem fixes, and export reports.
 
 ---
 
 ## Key Features & Functionality
 
-- **Incident CRUD & Lifecycle Management:** Create incidents with title, service name, severity (`Low`, `Medium`, `High`, `Critical`), and description; update status inline; delete obsolete entries with confirmation.
-- **Live SLA Tracking & Breach Detection:** Automatically computes SLA deadlines by severity (`Critical: 15m`, `High: 60m`, `Medium: 240m`, `Low: 1440m`), refreshes countdowns every 30 seconds, and flags overdue incidents as **Breached**.
-- **Global Metrics & Avg MTTR:** Dashboard stat cards always reflect database-wide counts (`Total`, `Active / Open`, `SLA Breached`, `Resolved`) alongside average **Mean Time To Resolve (MTTR)** computed from `createdAt` to `resolvedAt`.
-- **Service Health Overview:** Dynamic status pills summarize each unique service as **Healthy**, **Degraded**, or **Outage / Critical**.
-- **Post-Mortem Resolution Notes:** Prompts for an optional root-cause/fix note when marking an incident as `Resolved` and highlights it on the incident card.
-- **Incident Audit Timeline:** Records every status transition and resolution note with timestamps inside MongoDB's `history` array, displayed in an expandable timeline per card.
-- **Real-Time Search & Multi-Filter:** Filter incidents simultaneously by search keyword (title or service), status, and severity.
-- **War-Room Update & CSV Export:** One-click copy of a formatted incident summary for Slack/Teams, plus one-click CSV export of the currently filtered incidents.
-- **Validation & Error Handling:** Frontend and backend validation for required fields, valid MongoDB ObjectIds, allowed status values, and user-friendly error banners.
+- **Role-Based Access Control (Demo Login):** Split-screen login page with three role-based workspaces (stored in `localStorage`):
+  - **Reporter (L1 Support):** Can log new incidents and view the dashboard.
+  - **Incident Responder (SRE):** Can investigate, resolve incidents with post-mortem notes, copy updates, and export CSV reports.
+  - **Incident Lead (Admin):** Full access to log, update, delete, and export reports.
+- **Incident CRUD & Lifecycle Management:** Create incidents via a modal with title, affected service, severity (`Low`, `Medium`, `High`, `Critical`), and impact description; update status inline; delete entries with confirmation.
+- **Live SLA Tracking & Breach Detection:** Automatically computes SLA deadlines by severity (`Critical: 15m`, `High: 60m`, `Medium: 240m`, `Low: 1440m`), refreshes countdowns every 30 seconds, and highlights overdue incidents as **Breached**.
+- **Global Metrics & Avg MTTR:** Dashboard KPI cards always reflect database-wide counts (`Total`, `Active / Open`, `SLA Breached`, `Resolved`) alongside average **Mean Time To Resolve (MTTR)** calculated from `createdAt` to `resolvedAt`.
+- **Service Health Overview:** Dynamic status pills summarize each unique service as **Healthy**, **Degraded**, or **Critical**.
+- **Post-Mortem Resolution Notes:** Prompts for an optional root-cause/fix note when resolving an incident and displays it cleanly inside the incident row.
+- **Incident Audit Timeline:** Records every status transition and resolution note with timestamps inside MongoDB's `history` array, viewable inside an expandable timeline on each incident.
+- **Real-Time Search & Multi-Filter:** Filter incidents simultaneously by keyword (title or service), status, and severity.
+- **War-Room Update & CSV Export:** One-click copy of a formatted incident summary for Slack/Teams, plus one-click CSV export of filtered incidents.
+- **Validation & Error Handling:** Frontend and backend validation for required fields, valid MongoDB ObjectIds, allowed status values, and clear error banners.
 
 ---
 
@@ -30,7 +34,7 @@ A full-stack MERN application built for engineering, SRE, and DevOps teams to lo
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend** | React.js (Vite), Axios, CSS (inline styling) |
+| **Frontend** | React.js (Vite), Axios, Custom CSS |
 | **Backend** | Node.js, Express.js |
 | **Database** | MongoDB Atlas (Mongoose ODM) |
 | **Tooling** | VS Code, Nodemon, Git, GitHub |
@@ -56,7 +60,8 @@ ops-pulse/
 │   ├── src/
 │   │   ├── services/
 │   │   │   └── api.js               # Axios API client
-│   │   ├── App.jsx                  # Dashboard, SLA logic, metrics, health overview & UI
+│   │   ├── App.jsx                  # Split login, RBAC dashboard, SLA logic, modal & UI
+│   │   ├── index.css                # Enterprise SaaS design system & responsive styles
 │   │   └── main.jsx                 # React entry point
 │   ├── index.html
 │   ├── vite.config.js
@@ -87,7 +92,7 @@ ops-pulse/
 
 ### 1. Clone the repository
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/ops-pulse.git
+git clone [https://github.com/anupamsharia/ops-pulse.git](https://github.com/anupamsharia/ops-pulse.git)
 cd ops-pulse
 ```
 
@@ -134,18 +139,19 @@ Open **`http://localhost:5173`** in your browser.
 
 ![OpsPulse Dashboard](./screenshots/dashboard.png)
 
-*(Optional: Add additional screenshots showing resolved incidents, post-mortem notes, and the expanded audit timeline.)*
+*(Tip: Add a screenshot of the split-screen login page as well, e.g. `./screenshots/login.png`, to showcase the role-based entry.)*
 
 ---
 
 ## Testing & Verification
 
 Core application workflows verified manually:
-1. **Create Incident:** Logged `Critical` and `High` incidents and verified persistence in MongoDB Atlas.
-2. **Validation & Error Handling:** Confirmed empty title/service submissions display clear error banners and malformed ObjectIds return `400`/`404` JSON responses.
-3. **SLA Countdown & Breach Detection:** Confirmed `Critical` (15m SLA) incidents automatically transition to `Breached` and increment the **SLA Breached** card.
-4. **Resolution, Post-Mortem & Audit Timeline:** Transitioned incidents to `Resolved` with a root-cause note; verified `Avg MTTR` updates and chronological entries append to `View Audit Timeline`.
-5. **Search, Filters & CSV Export:** Verified combined search/status/severity filtering and downloaded valid CSV reports.
+1. **Role-Based Login & Logout:** Tested switching between **Reporter**, **Incident Responder**, and **Incident Lead** and confirmed action buttons (`+ New Incident`, status dropdown, `Delete`, `Export CSV`) match each role's permissions.
+2. **Create Incident:** Logged `Critical` and `High` incidents through the modal and verified persistence in MongoDB Atlas.
+3. **Validation & Error Handling:** Verified empty title/service submissions display clear error banners and malformed ObjectIds return `400`/`404` JSON responses.
+4. **SLA Countdown & Breach Detection:** Confirmed `Critical` (15m SLA) incidents automatically switch to `Breached` and increment the **SLA Breached** card.
+5. **Resolution, Post-Mortem & Audit Timeline:** Transitioned incidents to `Resolved` with a root-cause note; confirmed `Avg MTTR` updates and chronological entries append to `Audit Timeline`.
+6. **Search, Filters & CSV Export:** Verified combined search/status/severity filtering and downloaded valid CSV reports.
 
 ---
 
@@ -163,26 +169,26 @@ During development, I used the **Code0 VS Code Extension** (`frigga.code0`) to a
    - *Independent verification:* Tested valid payloads, missing fields, and malformed IDs to confirm predictable JSON responses.
    - *Outcome:* Reliable API endpoints with graceful error handling.
 
-3. **Frontend Dashboard & SLA Monitoring Logic**
-   - *How it helped:* Assisted in structuring React state in `App.jsx` for global metrics, MTTR calculation, SLA countdown helpers, Service Health Overview pills, and CSV export.
-   - *Independent verification:* Verified elapsed-time math, confirmed global metrics stay accurate regardless of active filters, and tested the 30-second live refresh timer.
-   - *Outcome:* A responsive incident tracker with real-time SLA visibility.
+3. **Frontend Dashboard, RBAC & SLA Logic**
+   - *How it helped:* Assisted in structuring React state in `App.jsx` for the split-screen role-based login, modal incident creation, global metrics, MTTR calculation, SLA countdown helpers, Service Health pills, and CSV export.
+   - *Independent verification:* Verified elapsed-time math, confirmed global metrics stay accurate regardless of active filters, and tested role permissions and logout redirects.
+   - *Outcome:* A polished, responsive incident console with real-time SLA visibility.
 
-4. **Debugging Runtime & Environment Issues**
-   - *How it helped:* Helped identify the `TypeError: argument handler must be a function` crash caused by missing controller exports during refactoring, along with MongoDB Atlas auth and Vite/Axios setup issues.
-   - *Independent verification:* Restored all exported handlers in `incidentController.js`, updated `.env`, installed `axios` in `frontend/`, and verified clean startup logs on both servers.
-   - *Outcome:* Zero startup errors and smooth frontend-to-backend communication.
+4. **Debugging Runtime & Setup Issues**
+   - *How it helped:* Helped identify the `TypeError: argument handler must be a function` crash caused by missing controller exports, the `Target container is not a DOM element` error in `index.html`, and Vite CSS import configuration in `main.jsx`.
+   - *Independent verification:* Restored all exported handlers in `incidentController.js`, fixed `frontend/index.html` and `main.jsx`, and verified clean startup logs on both servers.
+   - *Outcome:* Zero startup or console errors and smooth frontend-to-backend communication.
 
 5. **Audit Timeline & Post-Mortem Workflow**
    - *How it helped:* Assisted in integrating MongoDB's `$push` operator inside `updateIncidentStatus` to log every status change with timestamps and resolution notes.
-   - *Independent verification:* Updated an incident's status multiple times and expanded **View Audit Timeline** to confirm chronological ordering and accurate timestamps.
+   - *Independent verification:* Updated an incident's status multiple times and expanded **Audit Timeline** to confirm chronological ordering and accurate timestamps.
    - *Outcome:* Full lifecycle traceability for every incident.
 
 ---
 
 ## Known Limitations & Future Improvements
 
-- **No Authentication / RBAC:** Currently open without user login or role-based access control.
+- **Client-Side Demo RBAC:** Role selection is stored in `localStorage` for demonstration purposes; production deployment should enforce real JWT authentication and backend authorization middleware.
 - **Client-Side Search & SLA Evaluation:** Filtering and SLA breach checks run in the browser after fetching all records; server-side indexing/aggregation would be needed at large scale.
 - **No Pagination:** All incidents are fetched in a single API call.
 - **No Automated Tests Yet:** Tested manually; adding Jest/Supertest API tests and React Testing Library unit tests is a planned next step.
