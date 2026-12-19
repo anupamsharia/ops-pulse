@@ -142,8 +142,6 @@ Open **`http://localhost:5173`** in your browser.
 ![alt text](image-2.png)
 ![alt text](image-3.png)
 
-*(Tip: Add a screenshot of the split-screen login page as well, e.g. `./screenshots/login.png`, to showcase the role-based entry.)*
-
 ---
 
 ## Testing & Verification
