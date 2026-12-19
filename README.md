@@ -138,8 +138,11 @@ Open **`http://localhost:5173`** in your browser.
 ## Screenshots
 
 ![OpsPulse Login](./screenshots/image.png)
+
 ![OpsPulse Dashboard - Admin](./screenshots/image-1.png)
+
 ![OpsPulse Dashboard - Reporter](./screenshots/image-2.png)
+
 ![OpsPulse Dashboard - Responder](./screenshots/image-3.png)
 
 ---
