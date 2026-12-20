@@ -2,6 +2,8 @@
 
 A full-stack MERN application built for engineering, SRE, and DevOps teams to log, prioritize, monitor, and resolve cloud service incidents with real-time SLA tracking, MTTR metrics, service health visibility, audit timelines, and role-based workflows.
 
+**Demo Link :-** https://ops-pulse-eight.vercel.app/
+
 ---
 
 ## Problem Statement & Solution
@@ -131,7 +133,7 @@ In a separate terminal inside `frontend/`:
 ```bash
 npm run dev
 ```
-Open **`http://localhost:5173 / https://ops-pulse-eight.vercel.app/`** in your browser.
+Open **`http://localhost:5173`** in your browser.
 
 ---
 
