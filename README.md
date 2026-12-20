@@ -131,7 +131,7 @@ In a separate terminal inside `frontend/`:
 ```bash
 npm run dev
 ```
-Open **`http://localhost:5173`** in your browser.
+Open **`http://localhost:5173 / https://ops-pulse-eight.vercel.app/`** in your browser.
 
 ---
 
